@@ -18,9 +18,9 @@ $ cd kabod_app/
 * Click "Google" and enable it
 * Click "Email/Password" and enable it
 
-3. Enable the Firebase Database
+3. Enable the Firebase Firestore Database
 * Go to the Firebase Console
-* Click "Database" in the left-hand menu
+* Click "Firestore" in the left-hand menu
 * Click the "Create Database" button
 * It will prompt you to set up, rules, for the sake of simplicity, let us choose test mode, for now.
 * On the next screen select any of the locations you prefer.
@@ -39,49 +39,46 @@ keytool -exportcert -list -v \
 
 
 5. Enable firebase storage (otherwise storing images will not work)
-6. Add "FcmServerKey" to Firebase Remote Config
-   Follow below steps to get FCM server key.
-* Open your project in firebase.
-* Click on gear icon in sidebar. A popup will open then click on` project settings`
-<img width="496" alt="Screenshot 2020-05-04 at 6 01 40 PM" src="https://user-images.githubusercontent.com/37103237/80966654-8a6b0580-8e32-11ea-98e5-0b63d9941e5e.png">
-
-* Open `Cloud messaging` tab
-<img width="1079" alt="Screenshot 2020-05-04 at 6 02 00 PM" src="https://user-images.githubusercontent.com/37103237/80966704-a2db2000-8e32-11ea-92b2-d7c4e000e83e.png">
-
-* You can get FCM server key from there
-<img width="1484" alt="Screenshot 2020-05-04 at 6 02 18 PM" src="https://user-images.githubusercontent.com/37103237/80966746-b71f1d00-8e32-11ea-988f-fde0a5e35438.png">
- 
-
-* Go to firebase remote config
-* Create parameter with name `FcmServerKey` 
-* Add below json to default value field.
-
- 
-```json
-     {
-          "key": "FCM server key here"
-     } 
-```
-
-Check below firebase config screenshot
-
-<img width="1245" alt="Screenshot 2020-05-04 at 5 18 04 PM" src="https://user-images.githubusercontent.com/37103237/80962801-5a6c3400-8e2b-11ea-933c-fa2673f4b2e4.png">
-
-7 Add another parameter in remote config to get latest app version
-* Open `Remote Config` section in fireabse
-* Add `appVersion`  as parameter key and below json in Default value.
-* Copy app version from pubspec.yaml file from project
- 
- ``` json
-  {
-    "key": "1.0.0"
-  } 
-```
-
- After adding app version key click on Publish Change button
 
 * Download google-services.json 
 * place `google-services.json` into `/android/app/`.
+
+6. Configure Cloud Functions for the push notifications
+   Follow below steps:
+
+* Open your project in firebase.
+
+* Click "Functions" in the left-hand menu and then click on "Get started".
+
+<img alt="Screenshot 2020-05-04 at 6 01 40 PM" src="https://miro.medium.com/max/975/1*003xBN4YnB1Kdaqw_4M1aQ.png">
+
+* in the project path run the command `npm install -g firebase-tools` to install the Firebase CLI globally via npm.
+* Then run `firebase login` to log in via the browser and authenticate the firebase tool.
+* Initialize the project with `firebase init`.
+
+<img alt="Screenshot 2020-05-04 at 6 01 40 PM" src="https://miro.medium.com/max/930/1*mmcf182wqOtRWq7qeYzo4A.png">
+
+* Choose the Function option
+
+<img alt="Screenshot 2020-05-04 at 6 01 40 PM" src="https://miro.medium.com/max/1050/1*Dft-HFJt3nE-4B37LhNWXw.png">
+
+* Then CLI will show a list of your existing project, choose the appropriate project
+
+<img alt="Screenshot 2020-05-04 at 6 01 40 PM" src="https://miro.medium.com/max/731/1*GIGhpvQ6IrbWR9FFnAfLyQ.png">
+
+* In this project we will use JavaScript
+
+<img alt="Screenshot 2020-05-04 at 6 01 40 PM" src="https://miro.medium.com/max/881/1*7iKvisx3thhU180dWQet6A.png">
+
+* For the Logic Code refer to [Firebase_chat_functions](https://github.com/anthonycuervo23/firebase_chat_function)
+
+* Deploy the function using the command `firebase deploy`
+
+<img alt="Screenshot 2020-05-04 at 6 01 40 PM" src="https://miro.medium.com/max/638/1*MBvt2d_PUw2Tr23KvNI9Bg.png">
+
+* now you should see the logs of your Function
+
+<img width="496" alt="Screenshot 2020-05-04 at 6 01 40 PM" src="https://miro.medium.com/max/1050/1*-C7CjXYdyAlRlVC3eAB20w.png">
 
 7. (skip if not running on iOS)
 
@@ -89,3 +86,9 @@ Check below firebase config screenshot
 * Follow instructions to download GoogleService-Info.plist
 * Open XCode, right click the Runner folder, select the "Add Files to 'Runner'" menu, and select the GoogleService-Info.plist file to add it to /ios/Runner in XCode
 * Open /ios/Runner/Info.plist in a text editor. Locate the CFBundleURLSchemes key. The second item in the array value of this key is specific to the Firebase instance. Replace it with the value for REVERSED_CLIENT_ID from GoogleService-Info.plist
+
+8. Kabod app (Back end)
+
+* for educational purposes the personal records database was created with a rest API using NodeJS and MongoDB
+
+* you can find all the logic code in [Kabod BE](https://github.com/anthonycuervo23/kabod_BE)
